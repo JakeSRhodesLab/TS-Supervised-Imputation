@@ -4,7 +4,6 @@ import numpy as np
 from rfgap import RFGAP
 from missingmetrics import missing_metrics
 import warnings
-from Experiments.colors import Colors
 
 # Import the new model classes
 from models.FreshPrince import FreshPRINCE_GAP
@@ -693,8 +692,6 @@ def rfgap_impute(x, y, model='RFGAP', n_iters=10, initialization='median', globa
         return x_imputed, rf
 
     return x_imputed
-
-
 
 
 #-----------------------------------------------------------------------------#
