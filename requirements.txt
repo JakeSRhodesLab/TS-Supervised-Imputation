@@ -1,0 +1,11 @@
+# Core dependencies for TS-Supervised-Imputation
+numpy>=1.20.0
+pandas>=1.5.0
+scikit-learn>=1.2.0
+scipy>=1.10.0
+matplotlib>=3.5.0
+aeon>=0.6.0
+tslearn>=0.6.0
+statsmodels>=0.14.0
+ot>=0.9.0
+jupyter>=1.0.0
