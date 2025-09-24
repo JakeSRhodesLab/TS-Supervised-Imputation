@@ -416,8 +416,11 @@ class ProximityMixin:
 
         prox_vals, rows, cols = self.get_proximity_vector(0)
         for i in range(1, n):
-            if self._estimator.verbose and i % 100 == 0:
-                print('Finished with {} rows'.format(i))
+            
+            if hasattr(self._estimator, "verbose"):
+                if self._estimator.verbose and i % 100 == 0:
+                    print('Finished with {} rows'.format(i))
+                    
             prox_val_temp, rows_temp, cols_temp = self.get_proximity_vector(i)
             prox_vals.extend(prox_val_temp)
             rows.extend(rows_temp)

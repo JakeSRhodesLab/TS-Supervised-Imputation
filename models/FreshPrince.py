@@ -410,14 +410,14 @@ class FreshPRINCE_GAP(ProximityMixin):
         X_t_for_fit, y_for_fit = X_t, y
         if not self.use_regression and getattr(self, 'class_weight', None) == 'balanced':
             from sklearn.utils import resample
-            Xy = np.hstack([X_t, np.array(y).reshape(-1, 1)])
+            Xy = np.hstack([X_t, np.array(y).reshape(-1, 1)]) #X_T is not a string... but Xy becomes one when y is a strring.
             classes, counts = np.unique(y, return_counts=True)
             max_count = counts.max()
             Xy_upsampled = []
             for cls in classes:
-                Xy_cls = Xy[y == cls]
+                Xy_cls = Xy[y == cls] #This is also strings
                 Xy_cls_upsampled = resample(
-                    Xy_cls,
+                    Xy_cls, #This is also strings
                     replace=True,
                     n_samples=max_count,
                     random_state=self.random_state
@@ -425,9 +425,10 @@ class FreshPRINCE_GAP(ProximityMixin):
                 Xy_upsampled.append(Xy_cls_upsampled)
             Xy_upsampled = np.vstack(Xy_upsampled)
             np.random.shuffle(Xy_upsampled)
-            X_t_for_fit = Xy_upsampled[:, :-1]
+            X_t_for_fit = Xy_upsampled[:, :-1] #XY Upsampled is also strings
             y_for_fit = Xy_upsampled[:, -1].astype(y.dtype)
 
+        # THIS IS STRINGS IN HERE
         self._rotf.fit(X_t_for_fit, y_for_fit)
 
         #Implement custom built apply method
