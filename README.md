@@ -11,6 +11,8 @@ This repository contains a simple, notebook‑driven demo showing how to impute 
 You can install the environment either with the package metadata or the requirements file:
 
 ```bash
+pip install git+https://github.com/JakeSRhodesLab/TS-Supervised-Imputation
+
 pip install -r requirements.txt
 ```
 
@@ -47,9 +49,7 @@ The notebook loads a small dataset from `aeon`, introduces missingness (MAR and 
 
 ## Citation
 
-If you use this repository, please cite the ICMLA paper:
-
-> "Label‑Guided Imputation via Forest‑Based Proximities for Improved Time Series Classification"
+FIX FOR PROFESSOR RHODES
 
 ## License
 
